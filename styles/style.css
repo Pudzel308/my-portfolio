@@ -1,0 +1,246 @@
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #221e1e;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+header {
+    font-weight: 900;
+    padding-top: 20px;
+    padding-bottom: 20px;
+}
+
+ul {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    list-style-type: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    margin: 0;
+    gap: 20px;
+    padding-right: 30px;
+    padding-top: 20px;
+    padding-bottom: 20px;
+    background-color: #501010;
+    z-index: 999;
+    animation: navigation ease-out both;
+    animation-timeline: scroll();
+    animation-range: entry 45% cover 55%;
+
+}
+
+li a {
+    text-decoration: none;
+    color: #dddddd;
+}
+
+li a:hover {
+    text-decoration: underline;
+    color: #fff200;
+}
+
+li img {
+    position: absolute;
+    top: 5px;
+    left: 30px;
+    width: 50px;
+    margin: 0;
+    padding: 0;
+}
+
+section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100vh;
+    width: 100vw;
+    padding-top: 100px;
+}
+
+.hero {
+    color: #dddddd;
+}
+
+.hero img {
+    height: 250px;
+    width: 250px;
+    border: 1px solid #ffffff88;
+    border-radius: 8px;
+    animation: move-up linear both, opacity ease-out both;
+    animation-timeline: scroll();
+    animation-range: entry 0% exit 15%;
+}
+
+.hero div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: move-up linear both, opacity ease-out both;
+    animation-timeline: scroll();
+    animation-range: entry 0% exit 10%;
+}
+
+.hero div p {
+    width: 350px;
+}
+
+.products {
+    color: #dddddd;
+}
+
+.products h2 {
+    animation: opacity-inv ease-in-out both;
+    animation-timeline: view();
+    animation-range: entry 0% contain 30%;
+}
+
+.products hr {
+    animation: width ease-in-out both, ease-up ease-in-out both;
+    animation-timeline: view();
+    animation-range: entry 0% contain 80%;
+}
+
+.products #product-images {
+    margin-top: 10px;
+    display: flex;
+    flex-direction: row;
+}
+
+.products #product-images img {
+    border: 1px solid #ffffff88;
+    width: 280px;
+    animation: marg ease-in-out both, ease-up linear both;
+    animation-timeline: view();
+    animation-range: entry 0% contain 10%;
+}
+
+
+.gallery {
+    background-color: #501010;
+    animation: ease-up ease-out both, color-shift ease-in both;
+    animation-timeline: view();
+    animation-range: entry 0% contain 50%;
+}
+
+.logo, .editing, .photoshop {
+    background-color: black;
+}
+
+.editing {
+    align-items: flex-start;
+    flex-direction: row;
+}
+
+.gallery h1 {
+    position: absolute;
+    top: 300px;
+    margin: 0;
+    padding: 0;
+    transform: translateY(400px);
+    transform: scale(2.5);
+}
+
+.gallery img {
+    width: 100px;
+    animation: arrow ease-in-out both;
+    animation-timeline: scroll();
+    animation-range: entry 20% exit 60%;
+}
+
+.logo img, .editing img, .photoshop img {
+    border: 1px solid #ffffff88;
+}
+
+.logo img {
+    width: 380px;
+    animation: ease-up ease-in-out both;
+    animation-timeline: view();
+    animation-range: entry 0% contain 30%;
+}
+
+.editing img {
+    width: 500px;
+    margin-left: 100px;
+}
+
+.editing h2 {
+    margin-top: 200px;
+    margin-left: 300px;
+    color: white;
+}
+
+.photoshop img {
+    width: 750px;
+    margin-bottom: 70px;
+}
+
+.photoshop h2 {
+    color: white;
+}
+
+@keyframes navigation {
+    from {background-color: #501010; color: #dddddd;}
+    to {background-color: transparent;}
+}
+
+@keyframes arrow {
+    from {transform: translateY(0px); opacity: 0;}
+    to {transform: translateY(500px); opacity: 1;}
+}
+
+@keyframes color-shift {
+    from {color: black; letter-spacing: 15px;}
+    to {color: white; letter-spacing: 1px;}
+}
+
+@keyframes scale-change {
+    from {transform: scale(1);}
+    to {transform: scale(0.5);}
+}
+
+@keyframes opacity {
+    from {opacity: 100%;}
+    to {opacity: 0%;}
+}
+
+@keyframes opacity-inv {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+
+@keyframes width {
+    from {width: 0px;}
+    to {width: 700px;}
+}
+
+@keyframes marg {
+    from {margin-left: 0px; margin-right: 0px; border-radius: 100px;}
+    to {margin-left: 50px; margin-right: 50px; border-radius: 0px;}
+}
+
+@keyframes height {
+    from {height: 0px;}
+    to {height: 800px;}
+}
+
+@keyframes move-up {
+    from {transform: translateY(0px);}
+    to {transform: translateY(-100px);}
+}
+
+@keyframes ease-up {
+    from {transform: translateY(100px); opacity: 0%;}
+    to {transform: translateY(0px); opacity: 100%;}
+}
